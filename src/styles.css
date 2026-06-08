@@ -124,13 +124,13 @@
 
 @utility accent-rule {
   position: relative;
-}
-@utility accent-rule::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin-top: 12px;
-  background: linear-gradient(90deg, var(--accent), var(--violet));
-  border-radius: 999px;
+  &::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, var(--accent), var(--violet));
+    border-radius: 999px;
+  }
 }

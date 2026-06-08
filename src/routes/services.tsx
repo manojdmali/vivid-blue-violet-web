@@ -19,6 +19,85 @@ export const Route = createFileRoute("/services")({
         content:
           "Six pillars of consultancy: strategic, compliance, technology, M&A, HR and financial.",
       },
+      { property: "og:url", content: "/services" },
+      { name: "twitter:title", content: "Our Services — Legacy Management Services" },
+      {
+        name: "twitter:description",
+        content:
+          "Six pillars of consultancy: strategic, compliance, technology, M&A, HR and financial.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/services" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          itemListElement: [
+            {
+              "@type": "ListItem",
+              position: 1,
+              item: {
+                "@type": "Service",
+                name: "Banking & Strategic Advisory",
+                description:
+                  "Growth strategy, governance, restructuring and performance assessment for co-operative and allied banks.",
+              },
+            },
+            {
+              "@type": "ListItem",
+              position: 2,
+              item: {
+                "@type": "Service",
+                name: "Regulatory Compliance & Risk",
+                description:
+                  "RBI-aligned compliance, credit risk, NPA management and internal control frameworks.",
+              },
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              item: {
+                "@type": "Service",
+                name: "Technology & Digital Transformation",
+                description:
+                  "Core Banking, fintech integration, cyber security and IT infrastructure advisory.",
+              },
+            },
+            {
+              "@type": "ListItem",
+              position: 4,
+              item: {
+                "@type": "Service",
+                name: "Merger, Acquisition & Due Diligence",
+                description:
+                  "End-to-end transaction advisory — diligence, valuation, regulatory coordination and documentation.",
+              },
+            },
+            {
+              "@type": "ListItem",
+              position: 5,
+              item: {
+                "@type": "Service",
+                name: "Organizational Development & HR",
+                description:
+                  "HR policy, organizational structuring and leadership development for institutional capacity.",
+              },
+            },
+            {
+              "@type": "ListItem",
+              position: 6,
+              item: {
+                "@type": "Service",
+                name: "Financial & Institutional Consultancy",
+                description:
+                  "Tax, project finance, SOP drafting and institutional liaisoning support.",
+              },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: ServicesPage,

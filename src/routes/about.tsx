@@ -18,6 +18,26 @@ export const Route = createFileRoute("/about")({
         property: "og:description",
         content: "Our profile, mission and commitment to financial institutions across India.",
       },
+      { property: "og:url", content: "/about" },
+      { name: "twitter:title", content: "About — Legacy Management Services" },
+      {
+        name: "twitter:description",
+        content: "Our profile, mission and commitment to financial institutions across India.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/about" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "AboutPage",
+          name: "About Legacy Management Services",
+          description:
+            "A Pune-based consultancy promoted by senior banking, fintech, audit and governance professionals serving the co-operative banking ecosystem.",
+          url: "/about",
+        }),
+      },
     ],
   }),
   component: AboutPage,
