@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
 import { services, whyChoose, clients } from "@/lib/content";
-import hero from "@/assets/hero.jpg";
+import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,41 +54,66 @@ function HomePage() {
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden hero-gradient text-primary-foreground">
-        <div className="absolute inset-0 opacity-30 mix-blend-screen">
-          <img
-            src={hero}
-            alt=""
-            width={1920}
-            height={1080}
+      {/* Hero with full-width video background */}
+      <section className="relative isolate overflow-hidden text-primary-foreground min-h-[88vh] flex items-end">
+        {/* Video layer */}
+        <div className="absolute inset-0 -z-20">
+          <video
+            src={heroVideo.url}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
             className="h-full w-full object-cover"
+            aria-hidden="true"
           />
         </div>
-        <div className="relative mx-auto max-w-7xl px-6 pt-24 pb-28 md:pt-32 md:pb-36 grid md:grid-cols-12 gap-10 items-end">
+        {/* Color & gradient overlays */}
+        <div
+          className="absolute inset-0 -z-10 hero-gradient opacity-80"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/60 to-primary/20"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 -z-10 opacity-[0.18] mix-blend-overlay"
+          aria-hidden="true"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
+            backgroundSize: "28px 28px",
+          }}
+        />
+
+        <div className="relative mx-auto w-full max-w-7xl px-6 pt-32 pb-20 md:pt-40 md:pb-28 grid md:grid-cols-12 gap-10 items-end">
           <div className="md:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.2em] text-accent">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Banking · Tech · Compliance
             </div>
-            <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-7xl leading-[1.02] tracking-tight">
-              Strategic advisory for the{" "}
-              <span className="italic text-accent">co-operative banking</span> sector.
+            <h1 className="mt-7 font-display text-5xl sm:text-6xl md:text-8xl leading-[0.95] tracking-[-0.02em]">
+              Strategic advisory <br className="hidden md:block" />
+              for the{" "}
+              <span className="italic font-normal text-accent">co-operative banking</span>{" "}
+              sector.
             </h1>
-            <p className="mt-6 max-w-2xl text-base md:text-lg text-primary-foreground/80 leading-relaxed">
+            <p className="mt-7 max-w-2xl text-base md:text-lg text-primary-foreground/85 leading-relaxed font-light">
               Legacy Management Services partners with Urban Co-operative Banks, NBFCs
               and financial institutions to deliver governance, RBI compliance, CBS
               transformation, mergers and institutional growth — end to end.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 hover:brightness-95 transition"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-xl shadow-accent/30 hover:brightness-95 transition"
               >
                 Schedule a Consultation →
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-md border border-primary-foreground/30 px-6 py-3 text-sm font-medium text-primary-foreground hover:bg-primary-foreground/10 transition"
+                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/5 backdrop-blur px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-foreground/10 transition"
               >
                 Explore Services
               </Link>
@@ -96,12 +121,14 @@ function HomePage() {
           </div>
 
           <div className="md:col-span-4">
-            <div className="rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.04] backdrop-blur-sm p-6">
-              <div className="text-xs uppercase tracking-[0.2em] text-accent">We serve</div>
+            <div className="rounded-2xl border border-primary-foreground/15 bg-primary/40 backdrop-blur-md p-6 shadow-2xl shadow-primary/40">
+              <div className="text-[11px] uppercase tracking-[0.24em] text-accent font-semibold">
+                We serve
+              </div>
               <ul className="mt-4 space-y-3 text-sm">
                 {clients.map((c) => (
                   <li key={c} className="flex gap-3">
-                    <span className="mt-1 h-1.5 w-1.5 rounded-full bg-accent" />
+                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
                     <span className="text-primary-foreground/90">{c}</span>
                   </li>
                 ))}
