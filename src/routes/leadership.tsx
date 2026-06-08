@@ -18,6 +18,67 @@ export const Route = createFileRoute("/leadership")({
         property: "og:description",
         content: "Banking, audit and technology leadership behind Legacy Management Services.",
       },
+      { property: "og:url", content: "/leadership" },
+      { name: "twitter:title", content: "Leadership — Legacy Management Services" },
+      {
+        name: "twitter:description",
+        content: "Banking, audit and technology leadership behind Legacy Management Services.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/leadership" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          name: "Leadership — Legacy Management Services",
+          description:
+            "Meet Mr. Dhananjay M. Patil and CA R. R. Pingle — 28+ and 27+ years of leadership in banking, audit, compliance and technology advisory.",
+          url: "/leadership",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                item: {
+                  "@type": "Person",
+                  name: "Mr. Dhananjay M. Patil",
+                  jobTitle: "Banking & IT Consultant",
+                  description:
+                    "A seasoned banking and fintech professional with more than 28 years of rich experience in the co-operative banking and financial services sector.",
+                  knowsAbout: [
+                    "Banking Operations",
+                    "Digital Transformation",
+                    "CBS Integration",
+                    "Governance & Regulatory Compliance",
+                    "Strategic Planning",
+                  ],
+                },
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                item: {
+                  "@type": "Person",
+                  name: "CA R. R. Pingle",
+                  jobTitle: "Professional Associate",
+                  description:
+                    "A Fellow Chartered Accountant (F.C.A.) with over 27 years of professional experience in audit, due diligence, banking consultancy, governance and risk advisory.",
+                  knowsAbout: [
+                    "Statutory Audit",
+                    "Due Diligence",
+                    "Merger Evaluation",
+                    "SAF Compliance",
+                    "Governance Advisory",
+                  ],
+                },
+              },
+            ],
+          },
+        }),
+      },
     ],
   }),
   component: LeadershipPage,

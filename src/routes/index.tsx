@@ -20,6 +20,30 @@ export const Route = createFileRoute("/")({
         content:
           "Banking, governance, compliance and technology transformation advisory for co-operative banks across India.",
       },
+      { property: "og:url", content: "/" },
+      { name: "twitter:title", content: "Legacy Management Services" },
+      {
+        name: "twitter:description",
+        content:
+          "Banking, governance, compliance and technology transformation advisory for co-operative banks across India.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Legacy Management Services",
+          url: "/",
+          potentialAction: {
+            "@type": "SearchAction",
+            target: "/services?q={search_term_string}",
+            "query-input": "required name=search_term_string",
+          },
+        }),
+      },
     ],
   }),
   component: HomePage,

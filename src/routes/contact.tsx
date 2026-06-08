@@ -17,6 +17,50 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "Get in touch with our banking and audit advisory team in Pune.",
       },
+      { property: "og:url", content: "/contact" },
+      { name: "twitter:title", content: "Contact — Legacy Management Services" },
+      {
+        name: "twitter:description",
+        content: "Get in touch with our banking and audit advisory team in Pune.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/contact" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          name: "Contact — Legacy Management Services",
+          description:
+            "Reach Legacy Management Services in Pune, Maharashtra. Banking & IT consultancy, audit and advisory for co-operative banks.",
+          url: "/contact",
+          mainEntity: {
+            "@type": "Organization",
+            name: "Legacy Management Services",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Pune",
+              addressRegion: "Maharashtra",
+              addressCountry: "IN",
+            },
+            contactPoint: [
+              {
+                "@type": "ContactPoint",
+                contactType: "Banking & IT Consultancy",
+                email: "dmpatil1975@gmail.com",
+                telephone: "+91-98600-71555",
+              },
+              {
+                "@type": "ContactPoint",
+                contactType: "Audit & Professional Associate",
+                email: "caratikant@gmail.com",
+                telephone: "+91-94223-05687",
+              },
+            ],
+          },
+        }),
+      },
     ],
   }),
   component: ContactPage,
