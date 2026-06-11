@@ -9,7 +9,6 @@ import {
   Landmark,
   BookOpenCheck,
   ArrowRight,
-  Phone,
   CheckCircle2,
   Building2,
 } from "lucide-react";
