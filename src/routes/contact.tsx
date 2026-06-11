@@ -99,7 +99,7 @@ function ContactPage() {
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
 
-      <section className="hero-gradient text-primary-foreground">
+      <section className="bg-primary text-primary-foreground">
         <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
           <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
             Contact
