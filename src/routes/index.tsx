@@ -56,24 +56,6 @@ export const Route = createFileRoute("/")({
 function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      {/* Top tricolour ribbon */}
-      <div className="h-1 tricolor-bar" />
-      {/* Government-style utility strip */}
-      <div className="bg-primary text-primary-foreground text-[11px] tracking-wider">
-        <div className="mx-auto max-w-7xl px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
-          <span className="flex items-center gap-2 uppercase">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
-            सत्यमेव जयते · Truth Alone Triumphs
-          </span>
-          <span className="hidden sm:flex items-center gap-4">
-            <span>An Institutional Advisory · Pune, Maharashtra</span>
-            <a href="tel:+910000000000" className="hover:text-accent inline-flex items-center gap-1">
-              <Phone size={11} /> +91 00000 00000
-            </a>
-          </span>
-        </div>
-      </div>
-
       <SiteHeader />
 
       {/* HERO — government emblem style */}
