@@ -103,21 +103,25 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
-    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-weight: 600;
   }
 }
 
 /* Utility helpers */
 @utility hero-gradient {
   background:
-    radial-gradient(60% 80% at 80% 20%, color-mix(in oklab, var(--violet) 55%, transparent) 0%, transparent 60%),
-    radial-gradient(50% 70% at 10% 90%, color-mix(in oklab, var(--accent) 40%, transparent) 0%, transparent 60%),
-    linear-gradient(135deg, var(--primary) 0%, color-mix(in oklab, var(--primary) 70%, var(--violet)) 100%);
+    linear-gradient(180deg,
+      oklch(0.70 0.19 50) 0%,
+      oklch(0.70 0.19 50) 33%,
+      #ffffff 33%,
+      #ffffff 66%,
+      oklch(0.52 0.14 150) 66%,
+      oklch(0.52 0.14 150) 100%);
 }
 
 @utility text-gradient {
-  background: linear-gradient(120deg, var(--accent) 0%, var(--violet) 60%, var(--primary) 100%);
+  background: linear-gradient(120deg, var(--accent) 0%, var(--primary) 60%, var(--violet) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -135,3 +139,53 @@
     border-radius: 999px;
   }
 }
+
+@utility tricolor-bar {
+  background: linear-gradient(180deg,
+    oklch(0.70 0.19 50) 0%,
+    oklch(0.70 0.19 50) 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    oklch(0.52 0.14 150) 66.66%,
+    oklch(0.52 0.14 150) 100%);
+}
+
+@utility ashoka-chakra {
+  background:
+    radial-gradient(circle, transparent 38%, currentColor 38%, currentColor 42%, transparent 42%),
+    conic-gradient(from 0deg,
+      currentColor 0deg 2deg, transparent 2deg 15deg,
+      currentColor 15deg 17deg, transparent 17deg 30deg,
+      currentColor 30deg 32deg, transparent 32deg 45deg,
+      currentColor 45deg 47deg, transparent 47deg 60deg,
+      currentColor 60deg 62deg, transparent 62deg 75deg,
+      currentColor 75deg 77deg, transparent 77deg 90deg,
+      currentColor 90deg 92deg, transparent 92deg 105deg,
+      currentColor 105deg 107deg, transparent 107deg 120deg,
+      currentColor 120deg 122deg, transparent 122deg 135deg,
+      currentColor 135deg 137deg, transparent 137deg 150deg,
+      currentColor 150deg 152deg, transparent 152deg 165deg,
+      currentColor 165deg 167deg, transparent 167deg 180deg,
+      currentColor 180deg 182deg, transparent 182deg 195deg,
+      currentColor 195deg 197deg, transparent 197deg 210deg,
+      currentColor 210deg 212deg, transparent 212deg 225deg,
+      currentColor 225deg 227deg, transparent 227deg 240deg,
+      currentColor 240deg 242deg, transparent 242deg 255deg,
+      currentColor 255deg 257deg, transparent 257deg 270deg,
+      currentColor 270deg 272deg, transparent 272deg 285deg,
+      currentColor 285deg 287deg, transparent 287deg 300deg,
+      currentColor 300deg 302deg, transparent 302deg 315deg,
+      currentColor 315deg 317deg, transparent 317deg 330deg,
+      currentColor 330deg 332deg, transparent 332deg 345deg,
+      currentColor 345deg 347deg, transparent 347deg 360deg);
+  border-radius: 50%;
+}
+
+@utility govt-stripe {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 18%, transparent) 0 10px,
+    transparent 10px 20px
+  );
+}
+
