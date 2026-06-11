@@ -3,7 +3,16 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
 import { services, whyChoose, clients } from "@/lib/content";
-import heroVideo from "@/assets/hero-bg.mp4.asset.json";
+import {
+  ShieldCheck,
+  Scale,
+  Landmark,
+  BookOpenCheck,
+  ArrowRight,
+  Phone,
+  CheckCircle2,
+  Building2,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,11 +46,6 @@ export const Route = createFileRoute("/")({
           "@type": "WebSite",
           name: "Legacy Management Services",
           url: "/",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "/services?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
         }),
       },
     ],
@@ -51,195 +55,280 @@ export const Route = createFileRoute("/")({
 
 function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background">
+      {/* Top tricolour ribbon */}
+      <div className="h-1 tricolor-bar" />
+      {/* Government-style utility strip */}
+      <div className="bg-primary text-primary-foreground text-[11px] tracking-wider">
+        <div className="mx-auto max-w-7xl px-6 py-1.5 flex flex-wrap items-center justify-between gap-2">
+          <span className="flex items-center gap-2 uppercase">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent" />
+            सत्यमेव जयते · Truth Alone Triumphs
+          </span>
+          <span className="hidden sm:flex items-center gap-4">
+            <span>An Institutional Advisory · Pune, Maharashtra</span>
+            <a href="tel:+910000000000" className="hover:text-accent inline-flex items-center gap-1">
+              <Phone size={11} /> +91 00000 00000
+            </a>
+          </span>
+        </div>
+      </div>
+
       <SiteHeader />
 
-      {/* Hero with full-width video background */}
-      <section className="relative isolate overflow-hidden text-primary-foreground min-h-[88vh] flex items-end">
-        {/* Video layer */}
-        <div className="absolute inset-0 -z-20">
-          <video
-            src={heroVideo.url}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="h-full w-full object-cover"
-            aria-hidden="true"
-          />
-        </div>
-        {/* Color & gradient overlays */}
+      {/* HERO — government emblem style */}
+      <section className="relative overflow-hidden border-b-4 border-accent bg-surface">
+        {/* Subtle saffron diagonal texture */}
+        <div className="absolute inset-0 govt-stripe opacity-60" aria-hidden="true" />
+        {/* Faint chakra watermark */}
         <div
-          className="absolute inset-0 -z-10 hero-gradient opacity-80"
           aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/60 to-primary/20"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 -z-10 opacity-[0.18] mix-blend-overlay"
-          aria-hidden="true"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.6) 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
+          className="ashoka-chakra pointer-events-none absolute -right-32 top-1/2 -translate-y-1/2 h-[560px] w-[560px] text-primary/[0.06]"
         />
 
-        <div className="relative mx-auto w-full max-w-7xl px-6 pt-32 pb-20 md:pt-40 md:pb-28 grid md:grid-cols-12 gap-10 items-end">
-          <div className="md:col-span-8">
-            <div className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-accent backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Banking · Tech · Compliance
+        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-12 gap-12 items-center">
+          <div className="md:col-span-7">
+            {/* Emblem badge */}
+            <div className="inline-flex items-center gap-3 rounded-sm border border-primary/20 bg-card px-3 py-2 shadow-sm">
+              <span className="ashoka-chakra h-7 w-7 text-primary" aria-hidden="true" />
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-primary">
+                Established · Pune · Bharat
+              </span>
             </div>
-            <h1 className="mt-7 font-display text-5xl sm:text-6xl md:text-8xl leading-[0.95] tracking-[-0.02em]">
-              Strategic advisory <br className="hidden md:block" />
-              for the{" "}
-              <span className="italic font-normal text-accent">co-operative banking</span>{" "}
-              sector.
-            </h1>
-            <p className="mt-7 max-w-2xl text-base md:text-lg text-primary-foreground/85 leading-relaxed font-light">
-              Legacy Management Services partners with Urban Co-operative Banks, NBFCs
-              and financial institutions to deliver governance, RBI compliance, CBS
-              transformation, mergers and institutional growth — end to end.
+
+            <p className="mt-8 font-[var(--font-devanagari)] text-2xl md:text-3xl text-accent italic">
+              विश्वास · निष्ठा · सेवा
             </p>
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-primary">
+              Strategic Advisory for the{" "}
+              <span className="underline decoration-accent decoration-4 underline-offset-[6px]">
+                Co-operative Banking
+              </span>{" "}
+              Sector of India
+            </h1>
+            <p className="mt-6 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
+              Legacy Management Services partners with Urban Co-operative Banks, NBFCs and
+              financial institutions to deliver governance, RBI compliance, CBS
+              transformation, mergers and institutional growth — with the discipline of
+              a public institution and the agility of a modern advisory.
+            </p>
+
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-xl shadow-accent/30 hover:brightness-95 transition"
+                className="inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition"
               >
-                Schedule a Consultation →
+                Schedule a Consultation <ArrowRight size={16} />
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/5 backdrop-blur px-7 py-3.5 text-sm font-medium text-primary-foreground hover:bg-primary-foreground/10 transition"
+                className="inline-flex items-center gap-2 rounded-sm border-2 border-primary/80 bg-card px-7 py-3.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition"
               >
-                Explore Services
+                View Services Directory
               </Link>
+            </div>
+
+            {/* Compliance pills */}
+            <div className="mt-8 flex flex-wrap gap-2 text-[11px] uppercase tracking-wider">
+              {["RBI Aligned", "Co-op Sector", "NABARD Practices", "CBS Certified Partners"].map(
+                (t) => (
+                  <span
+                    key={t}
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-primary/20 bg-card px-2.5 py-1 text-primary/80 font-semibold"
+                  >
+                    <CheckCircle2 size={12} className="text-violet" /> {t}
+                  </span>
+                ),
+              )}
             </div>
           </div>
 
-          <div className="md:col-span-4">
-            <div className="rounded-2xl border border-primary-foreground/15 bg-primary/40 backdrop-blur-md p-6 shadow-2xl shadow-primary/40">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-accent font-semibold">
-                We serve
+          {/* Emblem / notice board */}
+          <div className="md:col-span-5">
+            <div className="relative rounded-sm border-2 border-primary bg-card shadow-xl">
+              <div className="tricolor-bar h-1.5 w-full" />
+              <div className="p-7">
+                <div className="flex items-center gap-3 border-b border-border pb-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-sm bg-primary text-primary-foreground">
+                    <Landmark size={22} />
+                  </span>
+                  <div>
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                      Official Mandate
+                    </div>
+                    <div className="font-display text-lg text-primary leading-tight">
+                      Whom We Serve
+                    </div>
+                  </div>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm">
+                  {clients.map((c, i) => (
+                    <li key={c} className="flex items-start gap-3">
+                      <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent text-[10px] font-bold text-accent-foreground">
+                        {i + 1}
+                      </span>
+                      <span className="text-foreground/85">{c}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex items-center justify-between border-t border-dashed border-border pt-4 text-[11px] uppercase tracking-wider text-muted-foreground">
+                  <span>Ref. No. LMS/UCB/2026</span>
+                  <span className="text-violet font-semibold">Active</span>
+                </div>
               </div>
-              <ul className="mt-4 space-y-3 text-sm">
-                {clients.map((c) => (
-                  <li key={c} className="flex gap-3">
-                    <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent" />
-                    <span className="text-primary-foreground/90">{c}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats / pillars strip */}
-      <section className="border-y border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+      {/* Stats — gazette-style */}
+      <section className="bg-primary text-primary-foreground">
+        <div className="mx-auto max-w-7xl px-6 py-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-primary-foreground/15">
           {[
             ["28+", "Years in Banking"],
             ["27+", "Years in Audit"],
-            ["6", "Service Pillars"],
-            ["1", "Trusted Partner"],
+            ["06", "Service Pillars"],
+            ["100%", "Implementation Focus"],
           ].map(([k, v]) => (
-            <div key={v}>
-              <div className="font-display text-4xl text-gradient">{k}</div>
-              <div className="mt-1 text-sm text-muted-foreground">{v}</div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Services */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <SectionHeading
-          eyebrow="What we do"
-          title={
-            <>
-              Six pillars of <span className="text-gradient">institutional excellence</span>
-            </>
-          }
-          description="Implementation-oriented consultancy across the full banking value chain — from governance and risk to digital transformation."
-        />
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <article
-              key={s.key}
-              className="group relative rounded-2xl border border-border bg-card p-7 shadow-card hover:-translate-y-1 hover:shadow-elegant transition"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-display text-xs text-muted-foreground">0{i + 1}</span>
-                <span className="h-8 w-8 rounded-full bg-gradient-to-br from-accent to-violet opacity-90 group-hover:scale-110 transition" />
+            <div key={v} className="px-6 first:pl-0 last:pr-0">
+              <div className="font-display text-4xl md:text-5xl text-accent">{k}</div>
+              <div className="mt-1 text-xs uppercase tracking-[0.18em] text-primary-foreground/75">
+                {v}
               </div>
-              <h3 className="mt-5 font-display text-xl text-foreground">{s.title}</h3>
-              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{s.summary}</p>
-              <Link
-                to="/services"
-                hash={s.key}
-                className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-violet hover:text-accent transition"
-              >
-                Learn more →
-              </Link>
-            </article>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* Why choose */}
-      <section className="bg-primary text-primary-foreground">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-12 gap-12">
+      {/* Services — departments grid */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="flex items-end justify-between gap-6 flex-wrap">
+          <SectionHeading
+            eyebrow="Departments of Practice"
+            title={
+              <>
+                Six pillars of{" "}
+                <span className="text-accent">institutional excellence</span>
+              </>
+            }
+            description="Implementation-oriented consultancy across the full banking value chain — from governance and risk to digital transformation."
+          />
+          <Link
+            to="/services"
+            className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1"
+          >
+            Full Directory <ArrowRight size={14} />
+          </Link>
+        </div>
+
+        <div className="mt-12 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3 border border-border rounded-sm overflow-hidden">
+          {services.map((s, i) => {
+            const Icon = [Landmark, ShieldCheck, BookOpenCheck, Building2, Scale, Landmark][i] || Landmark;
+            return (
+              <article
+                key={s.key}
+                className="group bg-card p-7 hover:bg-surface transition relative"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="grid h-12 w-12 place-items-center rounded-sm bg-primary/5 text-primary border border-primary/15 group-hover:bg-accent group-hover:text-accent-foreground group-hover:border-accent transition">
+                    <Icon size={22} />
+                  </span>
+                  <span className="font-display text-xs uppercase tracking-widest text-muted-foreground">
+                    Dept. {String(i + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-6 font-display text-xl text-primary leading-tight">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                  {s.summary}
+                </p>
+                <Link
+                  to="/services"
+                  hash={s.key}
+                  className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-violet hover:text-accent transition"
+                >
+                  Read Charter <ArrowRight size={14} />
+                </Link>
+                <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-accent group-hover:w-full transition-all duration-300" />
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Why choose — official notice */}
+      <section className="relative bg-surface border-y-4 border-double border-primary/30">
+        <div className="absolute inset-x-0 top-0 tricolor-bar h-1" />
+        <div className="mx-auto max-w-7xl px-6 py-20 md:py-24 grid md:grid-cols-12 gap-12">
           <div className="md:col-span-5">
-            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-              Why Legacy
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-violet">
+              <span className="h-px w-8 bg-violet" /> Public Notice
             </div>
-            <h2 className="mt-4 font-display text-3xl md:text-5xl leading-tight">
+            <h2 className="mt-4 font-display text-3xl md:text-5xl leading-tight text-primary">
               A trusted, one-stop platform for{" "}
               <span className="italic text-accent">UCB requirements</span>.
             </h2>
-            <p className="mt-5 text-primary-foreground/75 leading-relaxed">
+            <p className="mt-5 text-muted-foreground leading-relaxed">
               We combine deep banking experience, audit rigour and technology fluency
-              with a result-oriented, implementation-focused approach.
+              with a result-oriented, implementation-focused approach — in the
+              tradition of India's strongest financial institutions.
             </p>
+            <div className="mt-8 inline-flex items-center gap-3 rounded-sm border border-primary/20 bg-card px-4 py-3">
+              <span className="ashoka-chakra h-8 w-8 text-primary" aria-hidden="true" />
+              <div className="text-xs">
+                <div className="font-semibold text-primary uppercase tracking-wider">
+                  Bharat First
+                </div>
+                <div className="text-muted-foreground">Serving Co-operative Bharat since inception</div>
+              </div>
+            </div>
           </div>
-          <ul className="md:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-4">
-            {whyChoose.map((w) => (
+          <ul className="md:col-span-7 grid sm:grid-cols-2 gap-x-8">
+            {whyChoose.map((w, i) => (
               <li
                 key={w}
-                className="flex gap-3 py-3 border-b border-primary-foreground/10 text-sm text-primary-foreground/90"
+                className="flex gap-3 py-4 border-b border-border text-sm text-foreground/85"
               >
-                <span className="text-accent">✓</span>
-                {w}
+                <span className="font-display text-accent font-semibold">
+                  {String(i + 1).padStart(2, "0")}.
+                </span>
+                <span>{w}</span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <div className="rounded-3xl border border-border bg-surface p-10 md:p-16 grid md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-8">
-            <h2 className="font-display text-3xl md:text-5xl leading-tight text-foreground">
-              Let's strengthen your institution — together.
-            </h2>
-            <p className="mt-5 text-muted-foreground max-w-2xl">
-              Talk to our team about governance, compliance, CBS migration, mergers
-              or strategic advisory. We respond within one working day.
-            </p>
-          </div>
-          <div className="md:col-span-4 flex md:justify-end">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3.5 text-sm font-semibold text-accent-foreground shadow-lg shadow-accent/20 hover:brightness-95 transition"
-            >
-              Schedule a Consultation →
-            </Link>
+      {/* CTA — official summons style */}
+      <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
+        <div className="relative overflow-hidden rounded-sm border-2 border-primary bg-primary text-primary-foreground p-10 md:p-16">
+          <div className="absolute inset-x-0 top-0 tricolor-bar h-1.5" />
+          <div
+            aria-hidden="true"
+            className="ashoka-chakra absolute -right-20 -bottom-20 h-80 w-80 text-primary-foreground/10"
+          />
+          <div className="relative grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-8">
+              <div className="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold">
+                Request for Consultation
+              </div>
+              <h2 className="mt-3 font-display text-3xl md:text-5xl leading-tight">
+                Let's strengthen your institution — together.
+              </h2>
+              <p className="mt-5 text-primary-foreground/80 max-w-2xl">
+                Talk to our team about governance, compliance, CBS migration, mergers
+                or strategic advisory. We respond within one working day.
+              </p>
+            </div>
+            <div className="md:col-span-4 flex md:justify-end">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-lg hover:brightness-95 transition"
+              >
+                Submit Request <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
