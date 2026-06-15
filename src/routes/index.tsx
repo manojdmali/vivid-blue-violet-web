@@ -61,12 +61,10 @@ function HomePage() {
       {/* HERO — government emblem style */}
       <section className="relative overflow-hidden border-b-4 border-accent bg-surface">
         {/* Subtle saffron diagonal texture */}
-        <div className="absolute inset-0 govt-stripe opacity-60" aria-hidden="true" />
-        {/* Faint chakra watermark */}
-        <div
-          aria-hidden="true"
-          className="ashoka-chakra pointer-events-none absolute -right-32 top-1/2 -translate-y-1/2 h-[560px] w-[560px] text-primary/[0.06]"
-        />
+        <div className="absolute inset-0 govt-stripe opacity-40" aria-hidden="true" />
+        {/* Animated SVG motif — fills the right half on desktop, full bg blur on mobile */}
+        <HeroMotif className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 h-[720px] w-[720px] opacity-90 hidden md:block" />
+        <HeroMotif className="pointer-events-none absolute inset-0 m-auto h-[520px] w-[520px] opacity-25 md:hidden" />
 
         <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-12 gap-12 items-center">
           <div className="md:col-span-7">
