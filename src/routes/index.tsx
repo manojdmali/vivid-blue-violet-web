@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
+import { HeroMotif } from "@/components/HeroMotif";
 import { services, whyChoose, clients } from "@/lib/content";
 import {
   ShieldCheck,
