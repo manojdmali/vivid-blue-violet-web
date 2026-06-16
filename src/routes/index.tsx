@@ -3,7 +3,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HeroMotif } from "@/components/HeroMotif";
+import { useParallax } from "@/hooks/use-parallax";
 import { services, whyChoose, clients } from "@/lib/content";
+import heroBanner from "@/assets/hero-banner.jpg";
 import {
   ShieldCheck,
   Scale,
@@ -12,6 +14,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Building2,
+  Sparkles,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -54,39 +57,109 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const scrollY = useParallax();
+  // Parallax layer offsets (capped to feel weighty, not jittery)
+  const bgY = Math.min(scrollY * 0.35, 260);
+  const gridY = Math.min(scrollY * 0.18, 160);
+  const motifY = Math.min(scrollY * -0.12, 0);
+  const contentY = Math.min(scrollY * 0.08, 80);
+  const contentOpacity = Math.max(1 - scrollY / 600, 0);
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <SiteHeader />
 
-      {/* HERO — government emblem style */}
-      <section className="relative overflow-hidden border-b-4 border-accent bg-surface">
-        {/* Subtle saffron diagonal texture */}
-        <div className="absolute inset-0 govt-stripe opacity-40" aria-hidden="true" />
-        {/* Animated SVG motif — fills the right half on desktop, full bg blur on mobile */}
-        <HeroMotif className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 h-[720px] w-[720px] opacity-90 hidden md:block" />
-        <HeroMotif className="pointer-events-none absolute inset-0 m-auto h-[520px] w-[520px] opacity-25 md:hidden" />
+      {/* HERO — futuristic banner with parallax */}
+      <section className="relative overflow-hidden border-b-4 border-accent bg-[oklch(0.16_0.04_260)] min-h-[760px]">
+        {/* Layer 1: parallax banner image */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -top-20 will-change-transform"
+          style={{
+            transform: `translate3d(0, ${bgY}px, 0) scale(1.08)`,
+          }}
+        >
+          <img
+            src={heroBanner}
+            alt=""
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+          {/* Dark vignette + saffron glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[oklch(0.16_0.04_260)]/95 via-[oklch(0.18_0.05_260)]/75 to-[oklch(0.18_0.05_260)]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.04_260)] via-transparent to-[oklch(0.16_0.04_260)]/60" />
+        </div>
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28 grid md:grid-cols-12 gap-12 items-center">
+        {/* Layer 2: pulsing saffron / green orbs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-32 top-20 h-[420px] w-[420px] rounded-full bg-accent/40 animate-pulse-glow"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 bottom-0 h-[480px] w-[480px] rounded-full bg-violet/30 animate-pulse-glow"
+          style={{ animationDelay: "1.5s" }}
+        />
+
+        {/* Layer 3: futuristic grid w/ parallax */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 futuristic-grid opacity-50 will-change-transform"
+          style={{ transform: `translate3d(0, ${gridY}px, 0)` }}
+        />
+
+        {/* Layer 4: scanline */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent animate-scan-y"
+        />
+
+        {/* Layer 5: SVG motif (counter-parallax for depth) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 will-change-transform"
+          style={{ transform: `translate3d(0, ${motifY}px, 0)` }}
+        >
+          <HeroMotif className="absolute -right-40 top-1/2 -translate-y-1/2 h-[760px] w-[760px] opacity-70 hidden md:block mix-blend-screen" />
+          <HeroMotif className="absolute inset-0 m-auto h-[520px] w-[520px] opacity-20 md:hidden mix-blend-screen" />
+        </div>
+
+        {/* Corner brackets — HUD feel */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-6 hidden md:block">
+          <span className="absolute left-0 top-0 h-6 w-6 border-l-2 border-t-2 border-accent/80" />
+          <span className="absolute right-0 top-0 h-6 w-6 border-r-2 border-t-2 border-accent/80" />
+          <span className="absolute left-0 bottom-0 h-6 w-6 border-l-2 border-b-2 border-accent/80" />
+          <span className="absolute right-0 bottom-0 h-6 w-6 border-r-2 border-b-2 border-accent/80" />
+        </div>
+
+        {/* Content */}
+        <div
+          className="relative mx-auto max-w-7xl px-6 py-24 md:py-32 grid md:grid-cols-12 gap-12 items-center"
+          style={{
+            transform: `translate3d(0, ${contentY}px, 0)`,
+            opacity: contentOpacity,
+          }}
+        >
           <div className="md:col-span-7">
             {/* Emblem badge */}
-            <div className="inline-flex items-center gap-3 rounded-sm border border-primary/20 bg-card px-3 py-2 shadow-sm">
-              <span className="ashoka-chakra h-7 w-7 text-primary" aria-hidden="true" />
-              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-primary">
-                Established · Pune · Bharat
+            <div className="inline-flex items-center gap-3 rounded-sm border border-accent/40 bg-white/5 backdrop-blur-md px-3 py-2 shadow-[0_0_30px_-10px_oklch(0.70_0.19_50)]">
+              <Sparkles size={14} className="text-accent animate-pulse" />
+              <span className="text-[11px] uppercase tracking-[0.22em] font-semibold text-accent">
+                Bharat · Pune · Est. Institution
               </span>
             </div>
 
-            <p className="mt-8 font-[var(--font-devanagari)] text-2xl md:text-3xl text-accent italic">
+            <p className="mt-8 font-[var(--font-devanagari)] text-2xl md:text-3xl text-accent italic drop-shadow-[0_2px_20px_oklch(0.70_0.19_50/0.6)]">
               विश्वास · निष्ठा · सेवा
             </p>
-            <h1 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-primary">
+            <h1 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-tight text-white drop-shadow-[0_2px_30px_rgba(0,0,0,0.6)]">
               Strategic Advisory for the{" "}
-              <span className="underline decoration-accent decoration-4 underline-offset-[6px]">
-                Co-operative Banking
-              </span>{" "}
-              Sector of India
+              <span className="text-gradient">Co-operative Banking</span>{" "}
+              Sector of Bharat
             </h1>
-            <p className="mt-6 max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed">
+            <p className="mt-6 max-w-2xl text-base md:text-lg text-white/80 leading-relaxed">
               Legacy Management Services partners with Urban Co-operative Banks, NBFCs and
               financial institutions to deliver governance, RBI compliance, CBS
               transformation, mergers and institutional growth — with the discipline of
@@ -96,13 +169,14 @@ function HomePage() {
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-md hover:bg-primary/90 transition"
+                className="group inline-flex items-center gap-2 rounded-sm bg-accent px-7 py-3.5 text-sm font-semibold text-accent-foreground shadow-[0_10px_40px_-10px_oklch(0.70_0.19_50/0.8)] hover:shadow-[0_15px_50px_-10px_oklch(0.70_0.19_50)] hover:-translate-y-0.5 transition-all"
               >
-                Schedule a Consultation <ArrowRight size={16} />
+                Schedule a Consultation
+                <ArrowRight size={16} className="group-hover:translate-x-1 transition" />
               </Link>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-2 rounded-sm border-2 border-primary/80 bg-card px-7 py-3.5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground transition"
+                className="inline-flex items-center gap-2 rounded-sm border border-white/30 bg-white/5 backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-white hover:bg-white hover:text-primary transition"
               >
                 View Services Directory
               </Link>
@@ -114,7 +188,7 @@ function HomePage() {
                 (t) => (
                   <span
                     key={t}
-                    className="inline-flex items-center gap-1.5 rounded-sm border border-primary/20 bg-card px-2.5 py-1 text-primary/80 font-semibold"
+                    className="inline-flex items-center gap-1.5 rounded-sm border border-white/20 bg-white/5 backdrop-blur px-2.5 py-1 text-white/85 font-semibold"
                   >
                     <CheckCircle2 size={12} className="text-violet" /> {t}
                   </span>
@@ -123,20 +197,20 @@ function HomePage() {
             </div>
           </div>
 
-          {/* Emblem / notice board */}
-          <div className="md:col-span-5">
-            <div className="relative rounded-sm border-2 border-primary bg-card shadow-xl">
+          {/* Holographic notice board */}
+          <div className="md:col-span-5 animate-float-y">
+            <div className="relative rounded-sm border border-accent/40 bg-[oklch(0.20_0.04_260)]/70 backdrop-blur-xl shadow-[0_30px_80px_-20px_oklch(0.70_0.19_50/0.5)]">
               <div className="tricolor-bar h-1.5 w-full" />
               <div className="p-7">
-                <div className="flex items-center gap-3 border-b border-border pb-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-sm bg-primary text-primary-foreground">
+                <div className="flex items-center gap-3 border-b border-white/15 pb-4">
+                  <span className="grid h-12 w-12 place-items-center rounded-sm bg-accent text-accent-foreground shadow-[0_0_30px_oklch(0.70_0.19_50/0.5)]">
                     <Landmark size={22} />
                   </span>
                   <div>
-                    <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                    <div className="text-[10px] uppercase tracking-[0.22em] text-accent">
                       Official Mandate
                     </div>
-                    <div className="font-display text-lg text-primary leading-tight">
+                    <div className="font-display text-lg text-white leading-tight">
                       Whom We Serve
                     </div>
                   </div>
@@ -147,13 +221,15 @@ function HomePage() {
                       <span className="mt-0.5 grid h-5 w-5 place-items-center rounded-full bg-accent text-[10px] font-bold text-accent-foreground">
                         {i + 1}
                       </span>
-                      <span className="text-foreground/85">{c}</span>
+                      <span className="text-white/85">{c}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex items-center justify-between border-t border-dashed border-border pt-4 text-[11px] uppercase tracking-wider text-muted-foreground">
+                <div className="mt-6 flex items-center justify-between border-t border-dashed border-white/15 pt-4 text-[11px] uppercase tracking-wider text-white/60">
                   <span>Ref. No. LMS/UCB/2026</span>
-                  <span className="text-violet font-semibold">Active</span>
+                  <span className="text-violet font-semibold inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet animate-pulse" /> Active
+                  </span>
                 </div>
               </div>
             </div>
