@@ -383,7 +383,11 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Leadership — reveal on scroll */}
+      <LeadershipReveal />
+
       {/* CTA — official summons style */}
+
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="relative overflow-hidden rounded-sm border-2 border-primary bg-primary text-primary-foreground p-10 md:p-16">
           <div className="absolute inset-x-0 top-0 tricolor-bar h-1.5" />
