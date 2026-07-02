@@ -4,8 +4,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HeroMotif } from "@/components/HeroMotif";
 import { useParallax } from "@/hooks/use-parallax";
+import { useReveal } from "@/hooks/use-reveal";
 import { services, whyChoose, clients } from "@/lib/content";
 import heroBanner from "@/assets/hero-banner.jpg";
+import leader1 from "@/assets/leader-1.jpg";
+import leader2 from "@/assets/leader-2.jpg";
 import {
   ShieldCheck,
   Scale,
@@ -15,7 +18,31 @@ import {
   CheckCircle2,
   Building2,
   Sparkles,
+  Award,
+  Briefcase,
+  Quote,
 } from "lucide-react";
+
+const homeLeaders = [
+  {
+    image: leader1,
+    name: "Mr. Dhananjay M. Patil",
+    role: "Banking & IT Consultant",
+    years: "28+",
+    tagline:
+      "Seasoned banking and fintech leader across co-operative banking, digital transformation and CBS integration.",
+    tags: ["CBS & Digital Banking", "Governance", "Strategic Planning"],
+  },
+  {
+    image: leader2,
+    name: "CA R. R. Pingle",
+    role: "Professional Associate",
+    years: "27+",
+    tagline:
+      "Fellow Chartered Accountant with deep expertise in audit, due diligence, governance and risk advisory.",
+    tags: ["Statutory Audit", "Due Diligence", "SAF Compliance"],
+  },
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -356,7 +383,11 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Leadership — reveal on scroll */}
+      <LeadershipReveal />
+
       {/* CTA — official summons style */}
+
       <section className="mx-auto max-w-7xl px-6 py-20 md:py-24">
         <div className="relative overflow-hidden rounded-sm border-2 border-primary bg-primary text-primary-foreground p-10 md:p-16">
           <div className="absolute inset-x-0 top-0 tricolor-bar h-1.5" />
@@ -393,3 +424,152 @@ function HomePage() {
     </div>
   );
 }
+
+function LeadershipReveal() {
+  const [ref, visible] = useReveal<HTMLDivElement>(0.15);
+
+  return (
+    <section
+      ref={ref}
+      className="relative overflow-hidden bg-[oklch(0.16_0.04_260)] text-white"
+    >
+      {/* Ambient background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 futuristic-grid opacity-30"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-1/4 h-[420px] w-[420px] rounded-full bg-accent/25 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 bottom-0 h-[460px] w-[460px] rounded-full bg-violet/25 blur-3xl"
+      />
+      <div className="absolute inset-x-0 top-0 tricolor-bar h-1" />
+
+      <div className="relative mx-auto max-w-7xl px-6 py-20 md:py-28">
+        {/* Section heading */}
+        <div
+          className="max-w-3xl transition-all duration-700 ease-out"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(24px)",
+          }}
+        >
+          <div className="inline-flex items-center gap-2 rounded-sm border border-accent/40 bg-white/5 backdrop-blur px-3 py-1.5 text-[11px] uppercase tracking-[0.22em] font-semibold text-accent">
+            <Sparkles size={12} className="animate-pulse" /> The People Behind LMS
+          </div>
+          <h2 className="mt-6 font-display text-3xl md:text-5xl leading-[1.1]">
+            Led by <span className="text-gradient">five decades</span> of banking,
+            audit & technology mastery.
+          </h2>
+          <p className="mt-5 text-white/70 leading-relaxed">
+            Our founding leadership brings deep institutional experience across
+            co-operative banking, digital transformation and regulatory advisory.
+          </p>
+        </div>
+
+        {/* Leader cards */}
+        <div className="mt-14 grid gap-8 md:grid-cols-2">
+          {homeLeaders.map((p, i) => (
+            <article
+              key={p.name}
+              className="group relative rounded-sm border border-white/10 bg-[oklch(0.20_0.04_260)]/70 backdrop-blur-xl overflow-hidden shadow-[0_30px_80px_-30px_oklch(0.70_0.19_50/0.4)] transition-all duration-700 ease-out hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_40px_100px_-30px_oklch(0.70_0.19_50/0.6)]"
+              style={{
+                opacity: visible ? 1 : 0,
+                transform: visible
+                  ? "translateY(0) scale(1)"
+                  : "translateY(48px) scale(0.98)",
+                transitionDelay: visible ? `${200 + i * 180}ms` : "0ms",
+              }}
+            >
+              {/* Corner accents */}
+              <span className="pointer-events-none absolute left-3 top-3 h-4 w-4 border-l-2 border-t-2 border-accent/70 z-10" />
+              <span className="pointer-events-none absolute right-3 top-3 h-4 w-4 border-r-2 border-t-2 border-accent/70 z-10" />
+              <span className="pointer-events-none absolute left-3 bottom-3 h-4 w-4 border-l-2 border-b-2 border-accent/70 z-10" />
+              <span className="pointer-events-none absolute right-3 bottom-3 h-4 w-4 border-r-2 border-b-2 border-accent/70 z-10" />
+
+              <div className="tricolor-bar h-1 w-full" />
+
+              <div className="grid sm:grid-cols-5 gap-0">
+                {/* Portrait */}
+                <div className="sm:col-span-2 relative aspect-[4/5] sm:aspect-auto overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    loading="lazy"
+                    width={640}
+                    height={800}
+                    className="h-full w-full object-cover grayscale-[35%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[oklch(0.16_0.04_260)] via-[oklch(0.16_0.04_260)]/30 to-transparent" />
+                  {/* Years badge */}
+                  <div className="absolute left-4 bottom-4 rounded-sm border border-accent/50 bg-[oklch(0.16_0.04_260)]/80 backdrop-blur px-3 py-2">
+                    <div className="font-display text-2xl text-accent leading-none">
+                      {p.years}
+                    </div>
+                    <div className="text-[9px] uppercase tracking-[0.18em] text-white/70 mt-0.5">
+                      Years
+                    </div>
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="sm:col-span-3 p-6 md:p-8 flex flex-col">
+                  <Quote size={22} className="text-accent/70" />
+                  <h3 className="mt-3 font-display text-2xl text-white leading-tight">
+                    {p.name}
+                  </h3>
+                  <div className="mt-1 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-semibold text-accent">
+                    {i === 0 ? <Briefcase size={12} /> : <Award size={12} />}
+                    {p.role}
+                  </div>
+                  <p className="mt-4 text-sm text-white/75 leading-relaxed">
+                    {p.tagline}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold text-white/85"
+                      >
+                        <CheckCircle2 size={10} className="text-violet" /> {t}
+                      </span>
+                    ))}
+                  </div>
+                  <Link
+                    to="/leadership"
+                    className="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white transition"
+                  >
+                    View full profile <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Bottom scan line */}
+              <div className="absolute bottom-0 left-0 h-0.5 w-0 bg-accent group-hover:w-full transition-all duration-500" />
+            </article>
+          ))}
+        </div>
+
+        <div
+          className="mt-12 flex justify-center transition-all duration-700 ease-out"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(16px)",
+            transitionDelay: visible ? "600ms" : "0ms",
+          }}
+        >
+          <Link
+            to="/leadership"
+            className="inline-flex items-center gap-2 rounded-sm border border-white/25 bg-white/5 backdrop-blur px-6 py-3 text-sm font-semibold text-white hover:bg-accent hover:text-accent-foreground hover:border-accent transition"
+          >
+            Meet the full leadership <ArrowRight size={16} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
