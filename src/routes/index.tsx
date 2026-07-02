@@ -4,8 +4,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HeroMotif } from "@/components/HeroMotif";
 import { useParallax } from "@/hooks/use-parallax";
+import { useReveal } from "@/hooks/use-reveal";
 import { services, whyChoose, clients } from "@/lib/content";
 import heroBanner from "@/assets/hero-banner.jpg";
+import leader1 from "@/assets/leader-1.jpg";
+import leader2 from "@/assets/leader-2.jpg";
 import {
   ShieldCheck,
   Scale,
@@ -15,7 +18,31 @@ import {
   CheckCircle2,
   Building2,
   Sparkles,
+  Award,
+  Briefcase,
+  Quote,
 } from "lucide-react";
+
+const homeLeaders = [
+  {
+    image: leader1,
+    name: "Mr. Dhananjay M. Patil",
+    role: "Banking & IT Consultant",
+    years: "28+",
+    tagline:
+      "Seasoned banking and fintech leader across co-operative banking, digital transformation and CBS integration.",
+    tags: ["CBS & Digital Banking", "Governance", "Strategic Planning"],
+  },
+  {
+    image: leader2,
+    name: "CA R. R. Pingle",
+    role: "Professional Associate",
+    years: "27+",
+    tagline:
+      "Fellow Chartered Accountant with deep expertise in audit, due diligence, governance and risk advisory.",
+    tags: ["Statutory Audit", "Due Diligence", "SAF Compliance"],
+  },
+] as const;
 
 export const Route = createFileRoute("/")({
   head: () => ({
